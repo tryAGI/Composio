@@ -84,7 +84,7 @@ internal static partial class ToolsGetToolsCommandApiCommand
     private static Option<string?> Cursor { get; } = new(
         name: @"--cursor")
     {
-        Description = @"Cursor for pagination. The cursor is a base64 encoded string of the page and limit. The page is the page number and the limit is the number of items per page. The cursor is used to paginate through the items. The cursor is not required for the first page.",
+        Description = @"Opaque cursor for the next page: pass back the `next_cursor` of the previous response. Omit it for the first page.",
     };
 
                     private static string FormatResponse(ParseResult parseResult, global::Composio.ToolsPaginated value, global::System.Text.Json.Serialization.JsonSerializerContext context, bool truncateLongStrings)
