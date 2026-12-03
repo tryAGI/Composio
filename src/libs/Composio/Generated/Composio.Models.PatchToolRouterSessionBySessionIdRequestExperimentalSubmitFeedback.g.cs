@@ -4,7 +4,7 @@
 namespace Composio
 {
     /// <summary>
-    /// Exposes the COMPOSIO_SUBMIT_FEEDBACK helper tool in this session so the agent can report tool executions with empty, incorrect, or failed results. Replaces the stored block when provided; `enable` is required when the block is sent.
+    /// Exposes the COMPOSIO_SUBMIT_FEEDBACK helper tool in this session so the agent can report tool executions with empty, incorrect, or failed results. Replaces the stored block when provided; `enable` is required when the block is sent. Send null to remove the block.
     /// </summary>
     public sealed partial class PatchToolRouterSessionBySessionIdRequestExperimentalSubmitFeedback
     {

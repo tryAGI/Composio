@@ -4,7 +4,7 @@
 namespace Composio
 {
     /// <summary>
-    /// Per-tool elicitation permission config. Replaces the stored block when provided.
+    /// Per-tool elicitation permission config. Replaces the stored block when provided. Send null to remove it.
     /// </summary>
     public sealed partial class PatchToolRouterSessionBySessionIdRequestExperimentalPermissions
     {

@@ -45,7 +45,7 @@ namespace Composio
 
         /// <summary>
         /// Patch a tool router session config<br/>
-        /// Partially updates the configuration of an existing tool router session. Only the fields provided in the request body will be updated. Uses optimistic concurrency control to prevent lost updates. The previous config is stored in config history.
+        /// Partially updates the configuration of an existing tool router session. Only the fields provided in the request body will be updated. Send null for any nullable setting to remove its override and restore its default. Uses optimistic concurrency control to prevent lost updates. The previous config is stored in config history.
         /// </summary>
         /// <param name="sessionId">
         /// The unique identifier of the tool router session<br/>
@@ -74,7 +74,7 @@ namespace Composio
         }
         /// <summary>
         /// Patch a tool router session config<br/>
-        /// Partially updates the configuration of an existing tool router session. Only the fields provided in the request body will be updated. Uses optimistic concurrency control to prevent lost updates. The previous config is stored in config history.
+        /// Partially updates the configuration of an existing tool router session. Only the fields provided in the request body will be updated. Send null for any nullable setting to remove its override and restore its default. Uses optimistic concurrency control to prevent lost updates. The previous config is stored in config history.
         /// </summary>
         /// <param name="sessionId">
         /// The unique identifier of the tool router session<br/>
@@ -709,7 +709,7 @@ namespace Composio
         }
         /// <summary>
         /// Patch a tool router session config<br/>
-        /// Partially updates the configuration of an existing tool router session. Only the fields provided in the request body will be updated. Uses optimistic concurrency control to prevent lost updates. The previous config is stored in config history.
+        /// Partially updates the configuration of an existing tool router session. Only the fields provided in the request body will be updated. Send null for any nullable setting to remove its override and restore its default. Uses optimistic concurrency control to prevent lost updates. The previous config is stored in config history.
         /// </summary>
         /// <param name="sessionId">
         /// The unique identifier of the tool router session<br/>
@@ -747,6 +747,10 @@ namespace Composio
         /// Hooks that run on this session's tool calls. A hook can block a call before it runs, or block its result before the agent sees it.
         /// </param>
         /// <param name="experimental"></param>
+        /// <param name="expectedConfigVersion">
+        /// Apply the patch only if the session's current config_version equals this value. If the session changed since you read it, the request fails with 409 and nothing is written. Re-fetch the session and retry. Omit to apply the patch to the latest config.<br/>
+        /// Example: 3
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
@@ -765,6 +769,7 @@ namespace Composio
             global::Composio.PatchToolRouterSessionBySessionIdRequestPreload? preload = default,
             global::System.Collections.Generic.IList<global::Composio.OneOf<global::Composio.PatchToolRouterSessionBySessionIdRequestHookVariant1, global::Composio.PatchToolRouterSessionBySessionIdRequestHookVariant2>>? hooks = default,
             global::Composio.PatchToolRouterSessionBySessionIdRequestExperimental? experimental = default,
+            int? expectedConfigVersion = default,
             global::Composio.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -783,6 +788,7 @@ namespace Composio
                 Preload = preload,
                 Hooks = hooks,
                 Experimental = experimental,
+                ExpectedConfigVersion = expectedConfigVersion,
             };
 
             return await PatchToolRouterSessionBySessionIdAsync(

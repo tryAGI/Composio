@@ -17,7 +17,7 @@ namespace Composio
         public bool? Enable { get; set; }
 
         /// <summary>
-        /// Maximum number of connected accounts allowed per toolkit. Must be between 2 and 10.<br/>
+        /// Maximum number of connected accounts allowed per toolkit. Must be between 2 and 10. Send null to restore the default of five.<br/>
         /// Example: 5
         /// </summary>
         /// <example>5</example>
@@ -46,7 +46,7 @@ namespace Composio
         /// Example: true
         /// </param>
         /// <param name="maxAccountsPerToolkit">
-        /// Maximum number of connected accounts allowed per toolkit. Must be between 2 and 10.<br/>
+        /// Maximum number of connected accounts allowed per toolkit. Must be between 2 and 10. Send null to restore the default of five.<br/>
         /// Example: 5
         /// </param>
         /// <param name="requireExplicitSelection">
