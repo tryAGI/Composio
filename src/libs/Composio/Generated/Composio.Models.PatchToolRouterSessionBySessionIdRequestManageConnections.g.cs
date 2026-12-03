@@ -9,7 +9,7 @@ namespace Composio
     public sealed partial class PatchToolRouterSessionBySessionIdRequestManageConnections
     {
         /// <summary>
-        /// Whether to enable the connection manager for automatic connection handling. If true, we will provide a tool your agent can use to initiate connections to toolkits if it doesnt exist. If set to false, then you have to manage connections manually.<br/>
+        /// Whether to enable the connection manager for automatic connection handling. If true, we will provide a tool your agent can use to initiate connections to toolkits if it doesnt exist. If set to false, then you have to manage connections manually. Send null to restore the default (true).<br/>
         /// Example: true
         /// </summary>
         /// <example>true</example>
@@ -17,7 +17,7 @@ namespace Composio
         public bool? Enable { get; set; }
 
         /// <summary>
-        /// The URL to redirect to after a user completes authentication for a connected account. This allows you to handle the auth callback in your own application.<br/>
+        /// The URL to redirect to after a user completes authentication for a connected account. This allows you to handle the auth callback in your own application. Send null to remove it.<br/>
         /// Example: https://your-app.com/auth/callback
         /// </summary>
         /// <example>https://your-app.com/auth/callback</example>
@@ -33,7 +33,7 @@ namespace Composio
         public bool? EnableWaitForConnections { get; set; }
 
         /// <summary>
-        /// Enable the "remove" action in COMPOSIO_MANAGE_CONNECTIONS to allow deleting connected accounts. Default true.
+        /// Enable the "remove" action in COMPOSIO_MANAGE_CONNECTIONS to allow deleting connected accounts. Defaults to true. Send null to restore the default.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("enable_connection_removal")]
         public bool? EnableConnectionRemoval { get; set; }
@@ -48,11 +48,11 @@ namespace Composio
         /// Initializes a new instance of the <see cref="PatchToolRouterSessionBySessionIdRequestManageConnections" /> class.
         /// </summary>
         /// <param name="enable">
-        /// Whether to enable the connection manager for automatic connection handling. If true, we will provide a tool your agent can use to initiate connections to toolkits if it doesnt exist. If set to false, then you have to manage connections manually.<br/>
+        /// Whether to enable the connection manager for automatic connection handling. If true, we will provide a tool your agent can use to initiate connections to toolkits if it doesnt exist. If set to false, then you have to manage connections manually. Send null to restore the default (true).<br/>
         /// Example: true
         /// </param>
         /// <param name="callbackUrl">
-        /// The URL to redirect to after a user completes authentication for a connected account. This allows you to handle the auth callback in your own application.<br/>
+        /// The URL to redirect to after a user completes authentication for a connected account. This allows you to handle the auth callback in your own application. Send null to remove it.<br/>
         /// Example: https://your-app.com/auth/callback
         /// </param>
         /// <param name="enableWaitForConnections">
@@ -60,7 +60,7 @@ namespace Composio
         /// Example: false
         /// </param>
         /// <param name="enableConnectionRemoval">
-        /// Enable the "remove" action in COMPOSIO_MANAGE_CONNECTIONS to allow deleting connected accounts. Default true.
+        /// Enable the "remove" action in COMPOSIO_MANAGE_CONNECTIONS to allow deleting connected accounts. Defaults to true. Send null to restore the default.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

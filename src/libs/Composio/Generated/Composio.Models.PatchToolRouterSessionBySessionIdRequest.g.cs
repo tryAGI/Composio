@@ -96,6 +96,14 @@ namespace Composio
         public global::Composio.PatchToolRouterSessionBySessionIdRequestExperimental? Experimental { get; set; }
 
         /// <summary>
+        /// Apply the patch only if the session's current config_version equals this value. If the session changed since you read it, the request fails with 409 and nothing is written. Re-fetch the session and retry. Omit to apply the patch to the latest config.<br/>
+        /// Example: 3
+        /// </summary>
+        /// <example>3</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("expected_config_version")]
+        public int? ExpectedConfigVersion { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -136,6 +144,10 @@ namespace Composio
         /// Hooks that run on this session's tool calls. A hook can block a call before it runs, or block its result before the agent sees it.
         /// </param>
         /// <param name="experimental"></param>
+        /// <param name="expectedConfigVersion">
+        /// Apply the patch only if the session's current config_version equals this value. If the session changed since you read it, the request fails with 409 and nothing is written. Re-fetch the session and retry. Omit to apply the patch to the latest config.<br/>
+        /// Example: 3
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -152,7 +164,8 @@ namespace Composio
             global::Composio.PatchToolRouterSessionBySessionIdRequestProxyExecute? proxyExecute,
             global::Composio.PatchToolRouterSessionBySessionIdRequestPreload? preload,
             global::System.Collections.Generic.IList<global::Composio.OneOf<global::Composio.PatchToolRouterSessionBySessionIdRequestHookVariant1, global::Composio.PatchToolRouterSessionBySessionIdRequestHookVariant2>>? hooks,
-            global::Composio.PatchToolRouterSessionBySessionIdRequestExperimental? experimental)
+            global::Composio.PatchToolRouterSessionBySessionIdRequestExperimental? experimental,
+            int? expectedConfigVersion)
         {
             this.Toolkits = toolkits;
             this.AuthConfigs = authConfigs;
@@ -167,6 +180,7 @@ namespace Composio
             this.Preload = preload;
             this.Hooks = hooks;
             this.Experimental = experimental;
+            this.ExpectedConfigVersion = expectedConfigVersion;
         }
 
         /// <summary>

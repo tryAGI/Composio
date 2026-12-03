@@ -90,6 +90,12 @@ internal static partial class ToolRouterPatchToolRouterSessionBySessionIdCommand
     {
         Description = @"",
     };
+
+    private static Option<int?> ExpectedConfigVersion { get; } = new(
+        name: @"--expected-config-version")
+    {
+        Description = @"Apply the patch only if the session's current config_version equals this value. If the session changed since you read it, the request fails with 409 and nothing is written. Re-fetch the session and retry. Omit to apply the patch to the latest config.",
+    };
       private static Option<string?> Input { get; } = new(@"--input")
       {
           Description = "Load request JSON from a file path, '-' for stdin, or an inline JSON object/array string.",
@@ -132,7 +138,7 @@ internal static partial class ToolRouterPatchToolRouterSessionBySessionIdCommand
     public static Command Create(string? commandName = null)
     {
         var command = new Command(commandName ?? @"patch-tool-router-session-by-session-id", @"Patch a tool router session config
-Partially updates the configuration of an existing tool router session. Only the fields provided in the request body will be updated. Uses optimistic concurrency control to prevent lost updates. The previous config is stored in config history.");
+Partially updates the configuration of an existing tool router session. Only the fields provided in the request body will be updated. Send null for any nullable setting to remove its override and restore its default. Uses optimistic concurrency control to prevent lost updates. The previous config is stored in config history.");
                         command.Arguments.Add(SessionId);
                         command.Options.Add(Toolkits);
                         command.Options.Add(AuthConfigs);
@@ -147,6 +153,7 @@ Partially updates the configuration of an existing tool router session. Only the
                         command.Options.Add(Preload);
                         command.Options.Add(Hooks);
                         command.Options.Add(Experimental);
+                        command.Options.Add(ExpectedConfigVersion);
           command.Options.Add(Input);
           command.Options.Add(RequestJson);
           command.Options.Add(RequestFile);
@@ -186,6 +193,7 @@ Partially updates the configuration of an existing tool router session. Only the
                         var preload = CliRuntime.WasSpecified(parseResult, Preload) ? parseResult.GetValue(Preload) : (__requestBase is { } __PreloadBaseValue ? __PreloadBaseValue.Preload : default);
                         var hooks = CliRuntime.WasSpecified(parseResult, Hooks) ? parseResult.GetValue(Hooks) : (__requestBase is { } __HooksBaseValue ? __HooksBaseValue.Hooks : default);
                         var experimental = CliRuntime.WasSpecified(parseResult, Experimental) ? parseResult.GetValue(Experimental) : (__requestBase is { } __ExperimentalBaseValue ? __ExperimentalBaseValue.Experimental : default);
+                        var expectedConfigVersion = CliRuntime.WasSpecified(parseResult, ExpectedConfigVersion) ? parseResult.GetValue(ExpectedConfigVersion) : (__requestBase is { } __ExpectedConfigVersionBaseValue ? __ExpectedConfigVersionBaseValue.ExpectedConfigVersion : default);
                 using var client = await CliRuntime.CreateClientAsync(parseResult, cancellationToken).ConfigureAwait(false);
 
 
@@ -204,6 +212,7 @@ Partially updates the configuration of an existing tool router session. Only the
                                     preload: preload,
                                     hooks: hooks,
                                     experimental: experimental,
+                                    expectedConfigVersion: expectedConfigVersion,
                                     cancellationToken: cancellationToken).ConfigureAwait(false);
 
 
