@@ -67,6 +67,14 @@ namespace Composio
         public required bool IsConnectionRevokeSupported { get; set; }
 
         /// <summary>
+        /// Every scope in this auth scheme's scope catalog. Null when the auth scheme has no scope catalog: not added for this toolkit yet, or the auth scheme has no scopes. An empty array means the catalog has no scopes. GET /api/v3.1/toolkits/{toolkit_slug}/scopes returns each scope's description and grant conditions.<br/>
+        /// Example: [Mail.Read, Mail.Read.Shared, Mail.ReadWrite]
+        /// </summary>
+        /// <example>[Mail.Read, Mail.Read.Shared, Mail.ReadWrite]</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("all_scopes")]
+        public global::System.Collections.Generic.IList<string>? AllScopes { get; set; }
+
+        /// <summary>
         /// Authentication URL fields for OAuth 2.0 and OAuth 1.0. We don't recommend using this field for authentication and might break post Aug 31 2025.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("deprecated_auth_provider_details")]
@@ -107,6 +115,10 @@ namespace Composio
         /// URL to a page where users can obtain or configure credentials for this authentication method<br/>
         /// Example: https://github.com/settings/tokens
         /// </param>
+        /// <param name="allScopes">
+        /// Every scope in this auth scheme's scope catalog. Null when the auth scheme has no scope catalog: not added for this toolkit yet, or the auth scheme has no scopes. An empty array means the catalog has no scopes. GET /api/v3.1/toolkits/{toolkit_slug}/scopes returns each scope's description and grant conditions.<br/>
+        /// Example: [Mail.Read, Mail.Read.Shared, Mail.ReadWrite]
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -117,7 +129,8 @@ namespace Composio
             string name,
             bool isConnectionRevokeSupported,
             global::Composio.GetToolkitsBySlugResponseAuthConfigDetailProxy? proxy,
-            string? authHintUrl)
+            string? authHintUrl,
+            global::System.Collections.Generic.IList<string>? allScopes)
         {
             this.Mode = mode;
             this.RequiredScopes = requiredScopes ?? throw new global::System.ArgumentNullException(nameof(requiredScopes));
@@ -126,6 +139,7 @@ namespace Composio
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.AuthHintUrl = authHintUrl;
             this.IsConnectionRevokeSupported = isConnectionRevokeSupported;
+            this.AllScopes = allScopes;
         }
 
         /// <summary>
