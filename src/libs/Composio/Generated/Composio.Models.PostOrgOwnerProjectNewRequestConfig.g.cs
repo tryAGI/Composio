@@ -33,12 +33,6 @@ namespace Composio
         /// <summary>
         ///
         /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("mask_secret_keys_in_connected_account")]
-        public bool? MaskSecretKeysInConnectedAccount { get; set; }
-
-        /// <summary>
-        ///
-        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("log_visibility_setting")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Composio.JsonConverters.PostOrgOwnerProjectNewRequestConfigLogVisibilitySettingJsonConverter))]
         public global::Composio.PostOrgOwnerProjectNewRequestConfigLogVisibilitySetting? LogVisibilitySetting { get; set; }
@@ -97,7 +91,6 @@ namespace Composio
         /// App name shown to end users on the hosted Connect Link page, up to 75 characters. The page shows Composio when omitted.<br/>
         /// Example: Acme Assistant
         /// </param>
-        /// <param name="maskSecretKeysInConnectedAccount"></param>
         /// <param name="logVisibilitySetting"></param>
         /// <param name="isComposioLinkEnabledForManagedAuth">
         /// Whether to enable composio link for managed authentication. This key will be deprecated in the future. Please don't use this key.
@@ -122,7 +115,6 @@ namespace Composio
             bool? is2faEnabled,
             string? logoUrl,
             string? displayName,
-            bool? maskSecretKeysInConnectedAccount,
             global::Composio.PostOrgOwnerProjectNewRequestConfigLogVisibilitySetting? logVisibilitySetting,
             bool? isComposioLinkEnabledForManagedAuth,
             double? signedUrlFileExpiryInSeconds,
@@ -134,7 +126,6 @@ namespace Composio
             this.Is2faEnabled = is2faEnabled;
             this.LogoUrl = logoUrl;
             this.DisplayName = displayName;
-            this.MaskSecretKeysInConnectedAccount = maskSecretKeysInConnectedAccount;
             this.LogVisibilitySetting = logVisibilitySetting;
             this.IsComposioLinkEnabledForManagedAuth = isComposioLinkEnabledForManagedAuth;
             this.SignedUrlFileExpiryInSeconds = signedUrlFileExpiryInSeconds;
