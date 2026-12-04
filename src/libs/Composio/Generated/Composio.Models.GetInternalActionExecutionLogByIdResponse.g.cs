@@ -52,6 +52,12 @@ namespace Composio
         public required global::Composio.GetInternalActionExecutionLogByIdResponseConnection Connection { get; set; }
 
         /// <summary>
+        /// The `ac_` id of the connected account's auth config; absent when the call used none
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("authConfigId")]
+        public string? AuthConfigId { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("credentialSource")]
@@ -149,6 +155,9 @@ namespace Composio
         /// <param name="endTime"></param>
         /// <param name="totalDuration"></param>
         /// <param name="error"></param>
+        /// <param name="authConfigId">
+        /// The `ac_` id of the connected account's auth config; absent when the call used none
+        /// </param>
         /// <param name="credentialSource"></param>
         /// <param name="instantCharge">
         /// Instant charge in USD for this tool, as an exact decimal string.
@@ -172,6 +181,7 @@ namespace Composio
             double endTime,
             string totalDuration,
             global::System.Collections.Generic.Dictionary<string, object?> error,
+            string? authConfigId,
             global::Composio.GetInternalActionExecutionLogByIdResponseCredentialSource? credentialSource,
             string? instantCharge,
             global::System.Collections.Generic.Dictionary<string, object?>? response)
@@ -182,6 +192,7 @@ namespace Composio
             this.App = app ?? throw new global::System.ArgumentNullException(nameof(app));
             this.Version = version ?? throw new global::System.ArgumentNullException(nameof(version));
             this.Connection = connection ?? throw new global::System.ArgumentNullException(nameof(connection));
+            this.AuthConfigId = authConfigId;
             this.CredentialSource = credentialSource;
             this.InstantCharge = instantCharge;
             this.Session = session ?? throw new global::System.ArgumentNullException(nameof(session));

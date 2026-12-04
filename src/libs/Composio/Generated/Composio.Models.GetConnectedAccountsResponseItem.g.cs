@@ -55,8 +55,8 @@ namespace Composio
         /// This is deprecated, we will not be providing userId from this api anymore, you will only be able to read via userId not get it back
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("user_id")]
-        [global::System.Text.Json.Serialization.JsonRequired]
-        public required string UserId { get; set; }
+        [global::System.Obsolete("This property marked as deprecated.")]
+        public string? UserId { get; set; }
 
         /// <summary>
         /// The status of the connection
@@ -134,9 +134,6 @@ namespace Composio
         /// <param name="id">
         /// The id of the connection
         /// </param>
-        /// <param name="userId">
-        /// This is deprecated, we will not be providing userId from this api anymore, you will only be able to read via userId not get it back
-        /// </param>
         /// <param name="status">
         /// The status of the connection
         /// </param>
@@ -177,7 +174,6 @@ namespace Composio
             global::Composio.GetConnectedAccountsResponseItemToolkit toolkit,
             global::Composio.GetConnectedAccountsResponseItemAuthConfig authConfig,
             string id,
-            string userId,
             global::Composio.GetConnectedAccountsResponseItemStatus status,
             string createdAt,
             string updatedAt,
@@ -195,7 +191,6 @@ namespace Composio
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.WordId = wordId;
             this.Alias = alias;
-            this.UserId = userId ?? throw new global::System.ArgumentNullException(nameof(userId));
             this.Status = status;
             this.Experimental = experimental;
             this.CreatedAt = createdAt ?? throw new global::System.ArgumentNullException(nameof(createdAt));
