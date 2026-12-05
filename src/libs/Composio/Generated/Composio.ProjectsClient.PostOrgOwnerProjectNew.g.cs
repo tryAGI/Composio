@@ -411,7 +411,7 @@ namespace Composio
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // Forbidden. The org API key's owner is not an org admin, or Zero Data Retention requires a paid plan.
+                            // Forbidden. The org API key's owner is not an org admin, or the organization's plan does not include a requested paid feature: Zero Data Retention or an auth screen theme.
                             if ((int)__response.StatusCode == 403)
                             {
                                 string? __content_403 = null;
