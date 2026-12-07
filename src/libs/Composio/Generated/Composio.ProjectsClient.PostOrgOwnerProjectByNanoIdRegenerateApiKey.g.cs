@@ -406,7 +406,7 @@ namespace Composio
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // Forbidden. API key regeneration is not enabled for this organization, or the org API key's owner is not an org admin.
+                            // Forbidden. API key regeneration is not enabled for this organization, the org API key's owner is not an org admin, or the project is the organization's consumer project, which cannot hold developer API keys.
                             if ((int)__response.StatusCode == 403)
                             {
                                 string? __content_403 = null;
