@@ -632,7 +632,7 @@ namespace Composio
         /// Example: false
         /// </param>
         /// <param name="apiKeyAllowedIps">
-        /// IPv4 or IPv6 addresses allowed to use the project API key. Requires should_create_api_key to be true. Omit to allow requests from any IP address.<br/>
+        /// IPv4 or IPv6 addresses allowed to use the project API key, at most 1024. Requires should_create_api_key to be true. Omit to allow requests from any IP address.<br/>
         /// Example: [203.0.113.10]
         /// </param>
         /// <param name="apiKeyPermissions">

@@ -20,7 +20,7 @@ internal static partial class ProjectsPostOrgOwnerProjectNewCommandApiCommand
     private static Option<global::System.Collections.Generic.IList<string>?> ApiKeyAllowedIps { get; } = new(
         name: @"--api-key-allowed-ips")
     {
-        Description = @"IPv4 or IPv6 addresses allowed to use the project API key. Requires should_create_api_key to be true. Omit to allow requests from any IP address.",
+        Description = @"IPv4 or IPv6 addresses allowed to use the project API key, at most 1024. Requires should_create_api_key to be true. Omit to allow requests from any IP address.",
     };
 
     private static Option<global::System.Collections.Generic.IList<global::Composio.PostOrgOwnerProjectNewRequestApiKeyPermission>?> ApiKeyPermissions { get; } = new(
