@@ -4552,6 +4552,11 @@
                   "socket_id"
                 ]
               }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object"
+              }
             }
           }
         },
@@ -43020,7 +43025,7 @@
                       "type": "string",
                       "format": "ip"
                     },
-                    "description": "IPv4 or IPv6 addresses allowed to use the project API key. Requires should_create_api_key to be true. Omit to allow requests from any IP address.",
+                    "description": "IPv4 or IPv6 addresses allowed to use the project API key, at most 1024. Requires should_create_api_key to be true. Omit to allow requests from any IP address.",
                     "example": [
                       "203.0.113.10"
                     ]
