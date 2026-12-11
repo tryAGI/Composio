@@ -56,7 +56,7 @@ namespace Composio
         public string? OauthCallbackVerifierUrl { get; set; }
 
         /// <summary>
-        /// Link-auth theme for the hosted connect page. Opaque to the API; the dashboard owns the token vocabulary and all value validation.
+        /// Theme of the hosted Connect Link page. Design it in the Composio dashboard under project Settings → White Labeling, switch the theme editor to JSON, click Copy for API, and send the copied JSON unchanged. Treat the value as opaque. A theme that is invalid or fails the contrast check renders as the default theme. Requires a paid plan.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("theme")]
         public global::System.Collections.Generic.Dictionary<string, object?>? Theme { get; set; }
@@ -100,7 +100,7 @@ namespace Composio
         /// Developer-hosted OAuth callback verifier URL. Setting it enables per-user callback identity verification; null disables it. Must be https and pass SSRF checks.
         /// </param>
         /// <param name="theme">
-        /// Link-auth theme for the hosted connect page. Opaque to the API; the dashboard owns the token vocabulary and all value validation.
+        /// Theme of the hosted Connect Link page. Design it in the Composio dashboard under project Settings → White Labeling, switch the theme editor to JSON, click Copy for API, and send the copied JSON unchanged. Treat the value as opaque. A theme that is invalid or fails the contrast check renders as the default theme. Requires a paid plan.
         /// </param>
         /// <param name="enableInstant">
         /// Enable Instant Toolkits for this project.
