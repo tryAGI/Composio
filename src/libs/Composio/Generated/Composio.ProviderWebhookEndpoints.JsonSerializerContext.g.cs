@@ -32,13 +32,13 @@ namespace Composio
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(double?))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Composio.GetWebhookEndpointsResponseItem>))]
-    internal sealed partial class WebhookEndpointsSourceGenerationContextChunk0 : global::System.Text.Json.Serialization.JsonSerializerContext
+    internal sealed partial class ProviderWebhookEndpointsSourceGenerationContextChunk0 : global::System.Text.Json.Serialization.JsonSerializerContext
     {
     }
     /// <summary>
     ///
     /// </summary>
-    public sealed partial class WebhookEndpointsSourceGenerationContext : global::System.Text.Json.Serialization.JsonSerializerContext
+    public sealed partial class ProviderWebhookEndpointsSourceGenerationContext : global::System.Text.Json.Serialization.JsonSerializerContext
     {
         private static readonly global::System.Text.Json.Serialization.Metadata.IJsonTypeInfoResolver Resolver = new LazyChunkResolver();
 
@@ -51,9 +51,9 @@ namespace Composio
         /// <summary>
         ///
         /// </summary>
-        public static WebhookEndpointsSourceGenerationContext Default { get; } = new(DefaultOptions);
+        public static ProviderWebhookEndpointsSourceGenerationContext Default { get; } = new(DefaultOptions);
 
-        private WebhookEndpointsSourceGenerationContext(global::System.Text.Json.JsonSerializerOptions options)
+        private ProviderWebhookEndpointsSourceGenerationContext(global::System.Text.Json.JsonSerializerOptions options)
             : base(options)
         {
         }
@@ -232,7 +232,7 @@ namespace Composio
             {
                 return index switch
                 {
-                    0 => new WebhookEndpointsSourceGenerationContextChunk0(new global::System.Text.Json.JsonSerializerOptions()),
+                    0 => new ProviderWebhookEndpointsSourceGenerationContextChunk0(new global::System.Text.Json.JsonSerializerOptions()),
                     _ => throw new global::System.ArgumentOutOfRangeException(nameof(index)),
                 };
             }

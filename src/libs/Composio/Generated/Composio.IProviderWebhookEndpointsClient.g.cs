@@ -4,11 +4,11 @@
 namespace Composio
 {
     /// <summary>
-    /// Per-OAuth-app webhook ingress endpoints. Inbound URLs the provider posts to, plus signing secret storage and verification.<br/>
+    /// The URL a provider (e.g. Slack, GitHub) delivers webhook events to — provider → Composio. One per OAuth app; stores the signing secret Composio uses to verify incoming requests.<br/>
     /// If no httpClient is provided, a new one will be created.<br/>
     /// If no baseUri is provided, the default baseUri from OpenAPI spec will be used.
     /// </summary>
-    public partial interface IWebhookEndpointsClient : global::System.IDisposable
+    public partial interface IProviderWebhookEndpointsClient : global::System.IDisposable
     {
         /// <summary>
         /// The HttpClient instance.

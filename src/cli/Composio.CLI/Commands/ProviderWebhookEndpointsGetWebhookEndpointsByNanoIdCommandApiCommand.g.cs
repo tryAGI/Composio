@@ -5,7 +5,7 @@ using System.CommandLine;
 
 namespace Composio.CLI.Commands;
 
-internal static partial class WebhookEndpointsGetWebhookEndpointsByNanoIdCommandApiCommand
+internal static partial class ProviderWebhookEndpointsGetWebhookEndpointsByNanoIdCommandApiCommand
 {
     private static Argument<string> NanoId { get; } = new(
         name: @"nano-id")
@@ -49,7 +49,7 @@ Retrieves a single webhook endpoint. Secret values are redacted. Use GET /webhoo
                 using var client = await CliRuntime.CreateClientAsync(parseResult, cancellationToken).ConfigureAwait(false);
 
 
-                                var response = await client.WebhookEndpoints.GetWebhookEndpointsByNanoIdAsync(
+                                var response = await client.ProviderWebhookEndpoints.GetWebhookEndpointsByNanoIdAsync(
                                     nanoId: nanoId,
                                     cancellationToken: cancellationToken).ConfigureAwait(false);
 

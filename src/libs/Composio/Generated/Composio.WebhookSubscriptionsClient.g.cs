@@ -4,7 +4,7 @@
 namespace Composio
 {
     /// <summary>
-    /// Webhook delivery subscriptions. Outbound URLs Composio posts trigger events to, plus signing secret rotation and event-type filters.<br/>
+    /// The URL Composio delivers trigger events to — Composio → your application. One per project; supports event-type filters and signing-secret rotation.<br/>
     /// If no httpClient is provided, a new one will be created.<br/>
     /// If no baseUri is provided, the default baseUri from OpenAPI spec will be used.
     /// </summary>

@@ -5,22 +5,23 @@ using System.CommandLine;
 
 namespace Composio.CLI.Commands;
 
-internal static partial class WebhookEndpointsPatchWebhookEndpointsByNanoIdCommandApiCommand
+internal static partial class ProviderWebhookEndpointsPostWebhookEndpointsCommandApiCommand
 {
-    private static Argument<string> NanoId { get; } = new(
-        name: @"nano-id")
+    private static Option<string> ToolkitSlug { get; } = new(
+        name: @"--toolkit-slug")
     {
-        Description = @"Webhook endpoint nano ID (e.g., we_abc123)",
-    };
-
-    private static Option<global::System.Collections.Generic.Dictionary<string, string>> Data { get; } = new(
-        name: @"--data")
-    {
-        Description = @"Key-value pairs matching the toolkit's setup_fields. Only include fields you want to update — omitted fields are preserved.",
+        Description = @"Toolkit identifier (e.g., slack, discord)",
         Required = true,
     };
 
-                    private static string FormatResponse(ParseResult parseResult, global::Composio.PatchWebhookEndpointsByNanoIdResponse value, global::System.Text.Json.Serialization.JsonSerializerContext context, bool truncateLongStrings)
+    private static Option<string> ClientId { get; } = new(
+        name: @"--client-id")
+    {
+        Description = @"OAuth app client ID — identifies which app this endpoint is for",
+        Required = true,
+    };
+
+                    private static string FormatResponse(ParseResult parseResult, global::Composio.PostWebhookEndpointsResponse value, global::System.Text.Json.Serialization.JsonSerializerContext context, bool truncateLongStrings)
                     {
                         string? text = null;
                         CustomizeResponseText(parseResult, value, ref text);
@@ -36,7 +37,7 @@ internal static partial class WebhookEndpointsPatchWebhookEndpointsByNanoIdComma
                         return CliRuntime.FormatHumanReadable(value, context, truncateLongStrings, hints);
                     }
 
-                    static partial void CustomizeResponseText(ParseResult parseResult, global::Composio.PatchWebhookEndpointsByNanoIdResponse value, ref string? text);
+                    static partial void CustomizeResponseText(ParseResult parseResult, global::Composio.PostWebhookEndpointsResponse value, ref string? text);
                     static partial void CustomizeResponseFormatHints(Dictionary<string, CliFormatHint> hints);
 
 
@@ -44,23 +45,23 @@ internal static partial class WebhookEndpointsPatchWebhookEndpointsByNanoIdComma
 
     public static Command Create(string? commandName = null)
     {
-        var command = new Command(commandName ?? @"patch-webhook-endpoints-by-nano-id", @"Update webhook endpoint configuration
-Updates app-specific secrets and credentials. Uses merge semantics — only included fields are updated; omitted fields are preserved. Can be called on active endpoints (e.g., to rotate a signing secret).");
-                        command.Arguments.Add(NanoId);
-                        command.Options.Add(Data);
+        var command = new Command(commandName ?? @"post-webhook-endpoints", @"Create webhook endpoint
+Creates a shared webhook endpoint for a toolkit + OAuth app + project. Returns the webhook URL that the customer registers in their app dashboard. Idempotent — returns existing endpoint if one already exists for this toolkit + client_id + project.");
+                        command.Options.Add(ToolkitSlug);
+                        command.Options.Add(ClientId);
 
 
         command.SetAction(async (ParseResult parseResult, CancellationToken cancellationToken) =>
             await CliRuntime.RunAsync(async () =>
             {
-                        var nanoId = parseResult.GetRequiredValue(NanoId);
-                        var data = parseResult.GetRequiredValue(Data);
+                        var toolkitSlug = parseResult.GetRequiredValue(ToolkitSlug);
+                        var clientId = parseResult.GetRequiredValue(ClientId);
                 using var client = await CliRuntime.CreateClientAsync(parseResult, cancellationToken).ConfigureAwait(false);
 
 
-                                var response = await client.WebhookEndpoints.PatchWebhookEndpointsByNanoIdAsync(
-                                    nanoId: nanoId,
-                                    data: data,
+                                var response = await client.ProviderWebhookEndpoints.PostWebhookEndpointsAsync(
+                                    toolkitSlug: toolkitSlug,
+                                    clientId: clientId,
                                     cancellationToken: cancellationToken).ConfigureAwait(false);
 
 

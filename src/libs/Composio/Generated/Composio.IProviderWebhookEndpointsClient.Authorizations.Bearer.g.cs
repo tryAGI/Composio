@@ -3,7 +3,7 @@
 
 namespace Composio
 {
-    public partial interface IWebhookEndpointsClient
+    public partial interface IProviderWebhookEndpointsClient
     {
         /// <summary>
         /// Authorize using bearer authentication.

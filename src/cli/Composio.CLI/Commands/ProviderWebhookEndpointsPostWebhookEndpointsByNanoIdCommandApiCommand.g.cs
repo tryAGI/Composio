@@ -5,7 +5,7 @@ using System.CommandLine;
 
 namespace Composio.CLI.Commands;
 
-internal static partial class WebhookEndpointsPostWebhookEndpointsByNanoIdCommandApiCommand
+internal static partial class ProviderWebhookEndpointsPostWebhookEndpointsByNanoIdCommandApiCommand
 {
     private static Argument<string> NanoId { get; } = new(
         name: @"nano-id")
@@ -58,7 +58,7 @@ Full replacement of webhook endpoint configuration. All required setup fields mu
                 using var client = await CliRuntime.CreateClientAsync(parseResult, cancellationToken).ConfigureAwait(false);
 
 
-                                var response = await client.WebhookEndpoints.PostWebhookEndpointsByNanoIdAsync(
+                                var response = await client.ProviderWebhookEndpoints.PostWebhookEndpointsByNanoIdAsync(
                                     nanoId: nanoId,
                                     data: data,
                                     cancellationToken: cancellationToken).ConfigureAwait(false);

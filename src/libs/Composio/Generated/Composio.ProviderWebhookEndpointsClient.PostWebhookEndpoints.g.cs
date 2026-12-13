@@ -3,11 +3,11 @@
 
 namespace Composio
 {
-    public partial class WebhookEndpointsClient
+    public partial class ProviderWebhookEndpointsClient
     {
 
 
-        private static readonly global::Composio.EndPointSecurityRequirement s_GetWebhookEndpointsSecurityRequirement0 =
+        private static readonly global::Composio.EndPointSecurityRequirement s_PostWebhookEndpointsSecurityRequirement0 =
             new global::Composio.EndPointSecurityRequirement
             {
                 Authorizations = new global::Composio.EndPointAuthorizationRequirement[]
@@ -21,43 +21,43 @@ namespace Composio
                     },
                 },
             };
-        private static readonly global::Composio.EndPointSecurityRequirement[] s_GetWebhookEndpointsSecurityRequirements =
+        private static readonly global::Composio.EndPointSecurityRequirement[] s_PostWebhookEndpointsSecurityRequirements =
             new global::Composio.EndPointSecurityRequirement[]
-            {                s_GetWebhookEndpointsSecurityRequirement0,
+            {                s_PostWebhookEndpointsSecurityRequirement0,
             };
-        partial void PrepareGetWebhookEndpointsArguments(
+        partial void PreparePostWebhookEndpointsArguments(
             global::System.Net.Http.HttpClient httpClient,
-            ref string? toolkitSlug);
-        partial void PrepareGetWebhookEndpointsRequest(
+            global::Composio.PostWebhookEndpointsRequest request);
+        partial void PreparePostWebhookEndpointsRequest(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
-            string? toolkitSlug);
-        partial void ProcessGetWebhookEndpointsResponse(
+            global::Composio.PostWebhookEndpointsRequest request);
+        partial void ProcessPostWebhookEndpointsResponse(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage);
 
-        partial void ProcessGetWebhookEndpointsResponseContent(
+        partial void ProcessPostWebhookEndpointsResponseContent(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage,
             ref string content);
 
         /// <summary>
-        /// List webhook endpoints<br/>
-        /// Lists webhook endpoints for the authenticated project, optionally filtered by toolkit.
+        /// Create webhook endpoint<br/>
+        /// Creates a shared webhook endpoint for a toolkit + OAuth app + project. Returns the webhook URL that the customer registers in their app dashboard. Idempotent — returns existing endpoint if one already exists for this toolkit + client_id + project.
         /// </summary>
-        /// <param name="toolkitSlug">
-        /// Filter by toolkit slug
-        /// </param>
+        /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Composio.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::Composio.GetWebhookEndpointsResponse> GetWebhookEndpointsAsync(
-            string? toolkitSlug = default,
+        public async global::System.Threading.Tasks.Task<global::Composio.PostWebhookEndpointsResponse> PostWebhookEndpointsAsync(
+
+            global::Composio.PostWebhookEndpointsRequest request,
             global::Composio.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
-            var __response = await GetWebhookEndpointsAsResponseAsync(
-                toolkitSlug: toolkitSlug,
+            var __response = await PostWebhookEndpointsAsResponseAsync(
+
+                request: request,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
             ).ConfigureAwait(false);
@@ -65,31 +65,32 @@ namespace Composio
             return __response.Body;
         }
         /// <summary>
-        /// List webhook endpoints<br/>
-        /// Lists webhook endpoints for the authenticated project, optionally filtered by toolkit.
+        /// Create webhook endpoint<br/>
+        /// Creates a shared webhook endpoint for a toolkit + OAuth app + project. Returns the webhook URL that the customer registers in their app dashboard. Idempotent — returns existing endpoint if one already exists for this toolkit + client_id + project.
         /// </summary>
-        /// <param name="toolkitSlug">
-        /// Filter by toolkit slug
-        /// </param>
+        /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Composio.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::Composio.AutoSDKHttpResponse<global::Composio.GetWebhookEndpointsResponse>> GetWebhookEndpointsAsResponseAsync(
-            string? toolkitSlug = default,
+        public async global::System.Threading.Tasks.Task<global::Composio.AutoSDKHttpResponse<global::Composio.PostWebhookEndpointsResponse>> PostWebhookEndpointsAsResponseAsync(
+
+            global::Composio.PostWebhookEndpointsRequest request,
             global::Composio.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
+            request = request ?? throw new global::System.ArgumentNullException(nameof(request));
+
             PrepareArguments(
                 client: HttpClient);
-            PrepareGetWebhookEndpointsArguments(
+            PreparePostWebhookEndpointsArguments(
                 httpClient: HttpClient,
-                toolkitSlug: ref toolkitSlug);
+                request: request);
 
 
             var __authorizations = global::Composio.EndPointSecurityResolver.ResolveAuthorizations(
                 availableAuthorizations: Authorizations,
-                securityRequirements: s_GetWebhookEndpointsSecurityRequirements,
-                operationName: "GetWebhookEndpointsAsync");
+                securityRequirements: s_PostWebhookEndpointsSecurityRequirements,
+                operationName: "PostWebhookEndpointsAsync");
 
             using var __timeoutCancellationTokenSource = global::Composio.AutoSDKRequestOptionsSupport.CreateTimeoutCancellationTokenSource(
                 clientOptions: Options,
@@ -111,16 +112,13 @@ namespace Composio
                             var __pathBuilder = new global::Composio.PathBuilder(
                                 path: "/api/v3/webhook_endpoints",
                                 baseUri: HttpClient.BaseAddress);
-                            __pathBuilder
-                                .AddOptionalParameter("toolkit_slug", toolkitSlug)
-                                ;
                             var __path = __pathBuilder.ToString();
                 __path = global::Composio.AutoSDKRequestOptionsSupport.AppendQueryParameters(
                     path: __path,
                     clientParameters: Options.QueryParameters,
                     requestParameters: requestOptions?.QueryParameters);
                 var __httpRequest = new global::System.Net.Http.HttpRequestMessage(
-                    method: global::System.Net.Http.HttpMethod.Get,
+                    method: global::System.Net.Http.HttpMethod.Post,
                     requestUri: new global::System.Uri(__path, global::System.UriKind.RelativeOrAbsolute));
 #if NET6_0_OR_GREATER
                 __httpRequest.Version = global::System.Net.HttpVersion.Version11;
@@ -143,6 +141,12 @@ namespace Composio
                     __httpRequest.Headers.Add(__authorization.Name, __authorization.Value);
                 }
             }
+                            var __httpRequestContentBody = request.ToJson(JsonSerializerContext);
+                            var __httpRequestContent = new global::System.Net.Http.StringContent(
+                                content: __httpRequestContentBody,
+                                encoding: global::System.Text.Encoding.UTF8,
+                                mediaType: "application/json");
+                            __httpRequest.Content = __httpRequestContent;
                 global::Composio.AutoSDKRequestOptionsSupport.ApplyHeaders(
                     request: __httpRequest,
                     clientHeaders: Options.Headers,
@@ -151,10 +155,10 @@ namespace Composio
                 PrepareRequest(
                     client: HttpClient,
                     request: __httpRequest);
-                PrepareGetWebhookEndpointsRequest(
+                PreparePostWebhookEndpointsRequest(
                     httpClient: HttpClient,
                     httpRequestMessage: __httpRequest,
-                    toolkitSlug: toolkitSlug);
+                    request: request);
 
                 return __httpRequest;
             }
@@ -171,10 +175,10 @@ namespace Composio
                     await global::Composio.AutoSDKRequestOptionsSupport.OnBeforeRequestAsync(
                             clientOptions: Options,
                             context: global::Composio.AutoSDKRequestOptionsSupport.CreateHookContext(
-                                operationId: "GetWebhookEndpoints",
-                                methodName: "GetWebhookEndpointsAsync",
+                                operationId: "PostWebhookEndpoints",
+                                methodName: "PostWebhookEndpointsAsync",
                                 pathTemplate: "\"/api/v3/webhook_endpoints\"",
-                                httpMethod: "GET",
+                                httpMethod: "POST",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
                                 response: null,
@@ -205,10 +209,10 @@ namespace Composio
                         await global::Composio.AutoSDKRequestOptionsSupport.OnAfterErrorAsync(
                             clientOptions: Options,
                             context: global::Composio.AutoSDKRequestOptionsSupport.CreateHookContext(
-                                operationId: "GetWebhookEndpoints",
-                                methodName: "GetWebhookEndpointsAsync",
+                                operationId: "PostWebhookEndpoints",
+                                methodName: "PostWebhookEndpointsAsync",
                                 pathTemplate: "\"/api/v3/webhook_endpoints\"",
-                                httpMethod: "GET",
+                                httpMethod: "POST",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
                                 response: null,
@@ -246,10 +250,10 @@ namespace Composio
                         await global::Composio.AutoSDKRequestOptionsSupport.OnAfterErrorAsync(
                             clientOptions: Options,
                             context: global::Composio.AutoSDKRequestOptionsSupport.CreateHookContext(
-                                operationId: "GetWebhookEndpoints",
-                                methodName: "GetWebhookEndpointsAsync",
+                                operationId: "PostWebhookEndpoints",
+                                methodName: "PostWebhookEndpointsAsync",
                                 pathTemplate: "\"/api/v3/webhook_endpoints\"",
-                                httpMethod: "GET",
+                                httpMethod: "POST",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
                                 response: __response,
@@ -286,7 +290,7 @@ namespace Composio
                 ProcessResponse(
                     client: HttpClient,
                     response: __response);
-                ProcessGetWebhookEndpointsResponse(
+                ProcessPostWebhookEndpointsResponse(
                     httpClient: HttpClient,
                     httpResponseMessage: __response);
                 if (__response.IsSuccessStatusCode)
@@ -294,10 +298,10 @@ namespace Composio
                     await global::Composio.AutoSDKRequestOptionsSupport.OnAfterSuccessAsync(
                             clientOptions: Options,
                             context: global::Composio.AutoSDKRequestOptionsSupport.CreateHookContext(
-                                operationId: "GetWebhookEndpoints",
-                                methodName: "GetWebhookEndpointsAsync",
+                                operationId: "PostWebhookEndpoints",
+                                methodName: "PostWebhookEndpointsAsync",
                                 pathTemplate: "\"/api/v3/webhook_endpoints\"",
-                                httpMethod: "GET",
+                                httpMethod: "POST",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
                                 response: __response,
@@ -316,10 +320,10 @@ namespace Composio
                     await global::Composio.AutoSDKRequestOptionsSupport.OnAfterErrorAsync(
                             clientOptions: Options,
                             context: global::Composio.AutoSDKRequestOptionsSupport.CreateHookContext(
-                                operationId: "GetWebhookEndpoints",
-                                methodName: "GetWebhookEndpointsAsync",
+                                operationId: "PostWebhookEndpoints",
+                                methodName: "PostWebhookEndpointsAsync",
                                 pathTemplate: "\"/api/v3/webhook_endpoints\"",
-                                httpMethod: "GET",
+                                httpMethod: "POST",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
                                 response: __response,
@@ -333,6 +337,43 @@ namespace Composio
                                 retryReason: global::System.String.Empty,
                                 cancellationToken: __effectiveCancellationToken)).ConfigureAwait(false);
                 }
+                            // Bad request
+                            if ((int)__response.StatusCode == 400)
+                            {
+                                string? __content_400 = null;
+                                global::System.Exception? __exception_400 = null;
+                                global::Composio.Error? __value_400 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_400 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_400 = __content_400 is not { Length: > 0 } ? null : global::Composio.Error.FromJson(__content_400, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_400 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_400 = __content_400 is not { Length: > 0 } ? null : global::Composio.Error.FromJson(__content_400, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_400 = __ex;
+                                }
+
+
+                                throw global::Composio.ApiException<global::Composio.Error>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_400 is { Length: > 0 } ? __content_400 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_400,
+                                    responseBody: __content_400,
+                                    responseObject: __value_400,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
                             // Unauthorized
                             if ((int)__response.StatusCode == 401)
                             {
@@ -365,6 +406,43 @@ namespace Composio
                                     innerException: __exception_401,
                                     responseBody: __content_401,
                                     responseObject: __value_401,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
+                            // Not found
+                            if ((int)__response.StatusCode == 404)
+                            {
+                                string? __content_404 = null;
+                                global::System.Exception? __exception_404 = null;
+                                global::Composio.Error? __value_404 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_404 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_404 = __content_404 is not { Length: > 0 } ? null : global::Composio.Error.FromJson(__content_404, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_404 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_404 = __content_404 is not { Length: > 0 } ? null : global::Composio.Error.FromJson(__content_404, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_404 = __ex;
+                                }
+
+
+                                throw global::Composio.ApiException<global::Composio.Error>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_404 is { Length: > 0 } ? __content_404 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_404,
+                                    responseBody: __content_404,
+                                    responseObject: __value_404,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
                                         __response.Headers,
                                         h => h.Key,
@@ -420,7 +498,7 @@ namespace Composio
                                     client: HttpClient,
                                     response: __response,
                                     content: ref __content);
-                                ProcessGetWebhookEndpointsResponseContent(
+                                ProcessPostWebhookEndpointsResponseContent(
                                     httpClient: HttpClient,
                                     httpResponseMessage: __response,
                                     content: ref __content);
@@ -429,9 +507,9 @@ namespace Composio
                                 {
                                     __response.EnsureSuccessStatusCode();
 
-                                    var __value = global::Composio.GetWebhookEndpointsResponse.FromJson(__content, JsonSerializerContext) ??
+                                    var __value = global::Composio.PostWebhookEndpointsResponse.FromJson(__content, JsonSerializerContext) ??
                                         throw new global::System.InvalidOperationException($"Response deserialization failed for \"{__content}\" ");
-                                    return new global::Composio.AutoSDKHttpResponse<global::Composio.GetWebhookEndpointsResponse>(
+                                    return new global::Composio.AutoSDKHttpResponse<global::Composio.PostWebhookEndpointsResponse>(
                                         statusCode: __response.StatusCode,
                                         headers: global::Composio.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -461,9 +539,9 @@ namespace Composio
                 #endif
                                     ).ConfigureAwait(false);
 
-                                    var __value = await global::Composio.GetWebhookEndpointsResponse.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
+                                    var __value = await global::Composio.PostWebhookEndpointsResponse.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
                                         throw new global::System.InvalidOperationException("Response deserialization failed.");
-                                    return new global::Composio.AutoSDKHttpResponse<global::Composio.GetWebhookEndpointsResponse>(
+                                    return new global::Composio.AutoSDKHttpResponse<global::Composio.PostWebhookEndpointsResponse>(
                                         statusCode: __response.StatusCode,
                                         headers: global::Composio.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -502,6 +580,36 @@ namespace Composio
             {
                 __httpRequest?.Dispose();
             }
+        }
+        /// <summary>
+        /// Create webhook endpoint<br/>
+        /// Creates a shared webhook endpoint for a toolkit + OAuth app + project. Returns the webhook URL that the customer registers in their app dashboard. Idempotent — returns existing endpoint if one already exists for this toolkit + client_id + project.
+        /// </summary>
+        /// <param name="toolkitSlug">
+        /// Toolkit identifier (e.g., slack, discord)
+        /// </param>
+        /// <param name="clientId">
+        /// OAuth app client ID — identifies which app this endpoint is for
+        /// </param>
+        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
+        /// <param name="cancellationToken">The token to cancel the operation with</param>
+        /// <exception cref="global::System.InvalidOperationException"></exception>
+        public async global::System.Threading.Tasks.Task<global::Composio.PostWebhookEndpointsResponse> PostWebhookEndpointsAsync(
+            string toolkitSlug,
+            string clientId,
+            global::Composio.AutoSDKRequestOptions? requestOptions = default,
+            global::System.Threading.CancellationToken cancellationToken = default)
+        {
+            var __request = new global::Composio.PostWebhookEndpointsRequest
+            {
+                ToolkitSlug = toolkitSlug,
+                ClientId = clientId,
+            };
+
+            return await PostWebhookEndpointsAsync(
+                request: __request,
+                requestOptions: requestOptions,
+                cancellationToken: cancellationToken).ConfigureAwait(false);
         }
     }
 }

@@ -3,7 +3,7 @@
 
 namespace Composio
 {
-    public sealed partial class WebhookEndpointsClient
+    public sealed partial class ProviderWebhookEndpointsClient
     {
 
         /// <inheritdoc/>
