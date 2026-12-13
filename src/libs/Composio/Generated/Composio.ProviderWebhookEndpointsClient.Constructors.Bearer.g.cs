@@ -3,11 +3,11 @@
 
 namespace Composio
 {
-    public sealed partial class WebhookEndpointsClient
+    public sealed partial class ProviderWebhookEndpointsClient
     {
-        /// <inheritdoc cref="WebhookEndpointsClient(global::System.Net.Http.HttpClient?, global::System.Uri?, global::System.Collections.Generic.List{global::Composio.EndPointAuthorization}?, bool)"/>
+        /// <inheritdoc cref="ProviderWebhookEndpointsClient(global::System.Net.Http.HttpClient?, global::System.Uri?, global::System.Collections.Generic.List{global::Composio.EndPointAuthorization}?, bool)"/>
 
-        public WebhookEndpointsClient(
+        public ProviderWebhookEndpointsClient(
             string apiKey,
             global::System.Net.Http.HttpClient? httpClient = null,
             global::System.Uri? baseUri = null,

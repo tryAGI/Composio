@@ -2,7 +2,7 @@
 
 namespace Composio
 {
-    public partial interface IWebhookEndpointsClient
+    public partial interface IProviderWebhookEndpointsClient
     {
         /// <summary>
         /// Create webhook endpoint<br/>

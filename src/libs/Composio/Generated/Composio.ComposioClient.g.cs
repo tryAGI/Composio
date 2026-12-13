@@ -128,6 +128,15 @@ namespace Composio
         };
 
         /// <summary>
+        /// The URL a provider (e.g. Slack, GitHub) delivers webhook events to — provider → Composio. One per OAuth app; stores the signing secret Composio uses to verify incoming requests.
+        /// </summary>
+        public ProviderWebhookEndpointsClient ProviderWebhookEndpoints => new ProviderWebhookEndpointsClient(HttpClient, baseUri: null, authorizations: Authorizations, options: Options)
+        {
+            ReadResponseAsString = ReadResponseAsString,
+            JsonSerializerContextProvider = JsonSerializerContextProvider,
+        };
+
+        /// <summary>
         /// (Labs) Tool router endpoints.
         /// </summary>
         public ToolRouterClient ToolRouter => new ToolRouterClient(HttpClient, baseUri: null, authorizations: Authorizations, options: Options)
@@ -164,16 +173,7 @@ namespace Composio
         };
 
         /// <summary>
-        /// Per-OAuth-app webhook ingress endpoints. Inbound URLs the provider posts to, plus signing secret storage and verification.
-        /// </summary>
-        public WebhookEndpointsClient WebhookEndpoints => new WebhookEndpointsClient(HttpClient, baseUri: null, authorizations: Authorizations, options: Options)
-        {
-            ReadResponseAsString = ReadResponseAsString,
-            JsonSerializerContextProvider = JsonSerializerContextProvider,
-        };
-
-        /// <summary>
-        /// Webhook delivery subscriptions. Outbound URLs Composio posts trigger events to, plus signing secret rotation and event-type filters.
+        /// The URL Composio delivers trigger events to — Composio → your application. One per project; supports event-type filters and signing-secret rotation.
         /// </summary>
         public WebhookSubscriptionsClient WebhookSubscriptions => new WebhookSubscriptionsClient(HttpClient, baseUri: null, authorizations: Authorizations, options: Options)
         {
