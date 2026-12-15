@@ -4,7 +4,7 @@
 namespace Composio
 {
     /// <summary>
-    /// User metadata (JSONB). Typed keys are shown; additional keys pass through unchanged.
+    /// User metadata (JSONB). Only the typed keys are returned.
     /// </summary>
     public sealed partial class GetAuthSessionInfoResponseOrgMemberMetadata
     {
@@ -46,6 +46,36 @@ namespace Composio
         public bool? SeenConnectAnnouncement { get; set; }
 
         /// <summary>
+        /// What the user answered to "How did you find Composio?" during onboarding.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("onboarding_source")]
+        public string? OnboardingSource { get; set; }
+
+        /// <summary>
+        /// When `onboarding_source` was saved, as an ISO 8601 timestamp.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("onboarding_source_submitted_at")]
+        public string? OnboardingSourceSubmittedAt { get; set; }
+
+        /// <summary>
+        /// Channel that provisioned the user, set when the user is created (e.g. `stripe_projects`).
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("source")]
+        public string? Source { get; set; }
+
+        /// <summary>
+        /// True when the user row was recreated while resuming a marketplace OAuth install.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("restoredFromMarketplaceInstall")]
+        public bool? RestoredFromMarketplaceInstall { get; set; }
+
+        /// <summary>
+        /// Auth source of the session that recreated the user during a marketplace install resume.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("restoredAuthSource")]
+        public string? RestoredAuthSource { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -72,6 +102,21 @@ namespace Composio
         /// <param name="seenConnectAnnouncement">
         /// True once the user has dismissed the Composio For You announcement modal in the developer dashboard.
         /// </param>
+        /// <param name="onboardingSource">
+        /// What the user answered to "How did you find Composio?" during onboarding.
+        /// </param>
+        /// <param name="onboardingSourceSubmittedAt">
+        /// When `onboarding_source` was saved, as an ISO 8601 timestamp.
+        /// </param>
+        /// <param name="source">
+        /// Channel that provisioned the user, set when the user is created (e.g. `stripe_projects`).
+        /// </param>
+        /// <param name="restoredFromMarketplaceInstall">
+        /// True when the user row was recreated while resuming a marketplace OAuth install.
+        /// </param>
+        /// <param name="restoredAuthSource">
+        /// Auth source of the session that recreated the user during a marketplace install resume.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -81,7 +126,12 @@ namespace Composio
             bool? seenFlowConsumer,
             bool? seenFlowDeveloper,
             bool? seenFlowCli,
-            bool? seenConnectAnnouncement)
+            bool? seenConnectAnnouncement,
+            string? onboardingSource,
+            string? onboardingSourceSubmittedAt,
+            string? source,
+            bool? restoredFromMarketplaceInstall,
+            string? restoredAuthSource)
         {
             this.PrefersOldDashboard = prefersOldDashboard;
             this.OnboardingPlatform = onboardingPlatform;
@@ -89,6 +139,11 @@ namespace Composio
             this.SeenFlowDeveloper = seenFlowDeveloper;
             this.SeenFlowCli = seenFlowCli;
             this.SeenConnectAnnouncement = seenConnectAnnouncement;
+            this.OnboardingSource = onboardingSource;
+            this.OnboardingSourceSubmittedAt = onboardingSourceSubmittedAt;
+            this.Source = source;
+            this.RestoredFromMarketplaceInstall = restoredFromMarketplaceInstall;
+            this.RestoredAuthSource = restoredAuthSource;
         }
 
         /// <summary>

@@ -46,7 +46,7 @@ namespace Composio
         public required string Role { get; set; }
 
         /// <summary>
-        /// User metadata (JSONB). Typed keys are shown; additional keys pass through unchanged.
+        /// User metadata (JSONB). Only the typed keys are returned.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("metadata")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -78,7 +78,7 @@ namespace Composio
         /// Example: admin
         /// </param>
         /// <param name="metadata">
-        /// User metadata (JSONB). Typed keys are shown; additional keys pass through unchanged.
+        /// User metadata (JSONB). Only the typed keys are returned.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
