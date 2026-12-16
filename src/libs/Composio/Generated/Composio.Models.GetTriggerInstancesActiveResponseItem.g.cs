@@ -124,6 +124,12 @@ namespace Composio
         public string? DisabledAt { get; set; }
 
         /// <summary>
+        /// Human-readable reason the trigger instance was disabled, if applicable. For an auto-disabled polling trigger this is the provider error from the last failed poll; null when the trigger is not disabled.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("disabled_reason")]
+        public string? DisabledReason { get; set; }
+
+        /// <summary>
         /// DEPRECATED: This parameter will be removed in a future version. Please use disabled_at instead.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("disabledAt")]
@@ -233,6 +239,9 @@ namespace Composio
         /// <param name="disabledAt">
         /// ISO 8601 timestamp when the trigger instance was disabled, if applicable
         /// </param>
+        /// <param name="disabledReason">
+        /// Human-readable reason the trigger instance was disabled, if applicable. For an auto-disabled polling trigger this is the provider error from the last failed poll; null when the trigger is not disabled.
+        /// </param>
         /// <param name="deprecated">
         /// Deprecated fields for the trigger instance
         /// </param>
@@ -259,6 +268,7 @@ namespace Composio
             int? pollingInterval,
             string? egressUrl,
             string? disabledAt,
+            string? disabledReason,
             global::Composio.GetTriggerInstancesActiveResponseItemDeprecated? deprecated)
         {
             this.Uuid = uuid;
@@ -276,6 +286,7 @@ namespace Composio
             this.EgressUrl = egressUrl;
             this.UpdatedAt = updatedAt ?? throw new global::System.ArgumentNullException(nameof(updatedAt));
             this.DisabledAt = disabledAt;
+            this.DisabledReason = disabledReason;
             this.ConnectedAccountId2 = connectedAccountId2 ?? throw new global::System.ArgumentNullException(nameof(connectedAccountId2));
             this.TriggerName2 = triggerName2 ?? throw new global::System.ArgumentNullException(nameof(triggerName2));
             this.UpdatedAt2 = updatedAt2 ?? throw new global::System.ArgumentNullException(nameof(updatedAt2));
